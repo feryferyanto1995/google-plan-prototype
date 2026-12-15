@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Plan prototype</title>
+<link rel="stylesheet" href="maplibre-gl.css">
+<link rel="stylesheet" href="site.css?v=1.28">
+<link rel="stylesheet" href="extras.css?v=1.31.1">
+</head>
+<body>
+<!-- v1.11: shown until the app renders, so the page is never blank while libraries and data load -->
+<div id="root" tabindex="-1">
+  <div class="gp-boot" role="status" aria-live="polite">
+    <img src="assets/google-logo-loader-start.svg" width="88" height="88" alt="">
+    <p id="gp-boot-msg">Loading Google Plans…</p>
+  </div>
+</div>
+<script>
+/* Load each library in order, trying a second CDN when the first is slow or fails. */
+(function () {
+  var LIBS = [
+    { ok: function () { return window.React; }, urls: ['https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js', 'https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js'] },
+    { ok: function () { return window.ReactDOM; }, urls: ['https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js', 'https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js'] },
+    { ok: function () { return window.L; }, urls: ['https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js', 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'] },
+    { ok: function () { return window.maplibregl; }, urls: ['https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js', 'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js', 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'] },
+    { ok: function () { return window.L && L.maplibreGL; }, urls: ['https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.3/leaflet-maplibre-gl.js', 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.3/leaflet-maplibre-gl.js'] },
+    { ok: function () { return window.__V11; }, urls: ['v11.js?v=1.31'] },
+    { ok: function () { return window.__runApp; }, urls: ['app.js?v=1.31'] }
+  ];
+  window.__bootFail = function (why) {
+    var box = document.querySelector('.gp-boot'); if (!box) return;
+    box.classList.add('failed');
+    document.getElementById('gp-boot-msg').textContent = why + ' Check your connection, then reload.';
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'action-button soft'; b.textContent = 'Reload';
+    b.onclick = function () { location.reload(); }; box.appendChild(b);
+  };
+  function script(url, done) {
+    var s = document.createElement('script'), settled = false;
+    var end = function (ok) { if (settled) return; settled = true; clearTimeout(t); done(ok); };
+    var t = setTimeout(function () { end(false); }, 12000);
+    s.src = url; s.onload = function () { end(true); }; s.onerror = function () { end(false); };
+    document.body.appendChild(s);
+  }
+  function lib(i) {
+    if (i === LIBS.length) return;
+    var L1 = LIBS[i];
+    (function attempt(k) {
+      if (k === L1.urls.length) return window.__bootFail('Part of the app could not load.');
+      script(L1.urls[k], function (ok) { if (ok && L1.ok()) lib(i + 1); else attempt(k + 1); });
+    })(0);
+  }
+  lib(0);
+})();
+</script>
+</body>
+</html>

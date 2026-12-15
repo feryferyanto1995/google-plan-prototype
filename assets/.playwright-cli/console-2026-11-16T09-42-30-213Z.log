@@ -1,0 +1,32 @@
+[     169ms] [ERROR] Access to image at 'http://127.0.0.1:8765/google-plan-v2/figma-match/site/assets/plan-logo.svg' from origin 'null' has been blocked by CORS policy: The request client is not a secure context and the resource is in more-private address space `loopback`. @ about:blank:0
+[     169ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://127.0.0.1:8765/google-plan-v2/figma-match/site/assets/plan-logo.svg:0
+[     169ms] [ERROR] Access to image at 'http://127.0.0.1:8765/google-plan-v2/figma-match/site/assets/task-complete.svg' from origin 'null' has been blocked by CORS policy: The request client is not a secure context and the resource is in more-private address space `loopback`. @ about:blank:0
+[     169ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://127.0.0.1:8765/google-plan-v2/figma-match/site/assets/task-complete.svg:0
+[   15948ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:8765/favicon.ico:0
+[   17026ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[   17041ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  101634ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  101634ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  101634ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  101634ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  101634ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  101712ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  101712ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  101941ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8765/0be535c4-f35a-4eee-9db4-19d0bc9e0d86:0
+[  103596ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  103622ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  103629ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  103645ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  104768ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8765/0be535c4-f35a-4eee-9db4-19d0bc9e0d86:0
+[  104911ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  104911ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  104911ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  104911ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  104911ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  104911ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  104911ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  104911ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  104921ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8765/0be535c4-f35a-4eee-9db4-19d0bc9e0d86:0
+[  105001ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  105002ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  105002ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41

@@ -1,0 +1,77 @@
+[     481ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:8797/favicon.ico:0
+[     710ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[     711ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[     764ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[     954ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[     954ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[    7948ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/74cceb2b-45c2-464e-b33d-0191a4ee3382:0
+[    7948ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/74cceb2b-45c2-464e-b33d-0191a4ee3382:0
+[    7948ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/74cceb2b-45c2-464e-b33d-0191a4ee3382:0
+[   10678ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/74cceb2b-45c2-464e-b33d-0191a4ee3382:0
+[   10678ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/74cceb2b-45c2-464e-b33d-0191a4ee3382:0
+[   10678ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/74cceb2b-45c2-464e-b33d-0191a4ee3382:0
+[   12612ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[   12612ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[   12635ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[   12636ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[   12651ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[   12940ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/74cceb2b-45c2-464e-b33d-0191a4ee3382:0
+[   13131ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/74cceb2b-45c2-464e-b33d-0191a4ee3382:0
+[   13290ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[   13290ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[   13291ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[   13291ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[   50995ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[   50995ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[   51050ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[   51054ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[   51054ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[   58187ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/d5a4ec55-2dfc-47f2-9b87-b22e0bcf3664:0
+[   58187ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/d5a4ec55-2dfc-47f2-9b87-b22e0bcf3664:0
+[   58187ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/d5a4ec55-2dfc-47f2-9b87-b22e0bcf3664:0
+[   60176ms] [WARNING] [Google Plan] recap ReferenceError: g is not defined
+    at drawRecap (http://127.0.0.1:8797/v11.js?v=1.28.12:2726:3) @ http://127.0.0.1:8797/v11.js?v=1.28.12:2846
+[  123161ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  123161ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  123211ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  123231ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  123231ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  130342ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/796fcbe5-19d4-475e-9a9e-7370e71f4343:0
+[  130343ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/796fcbe5-19d4-475e-9a9e-7370e71f4343:0
+[  130343ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/796fcbe5-19d4-475e-9a9e-7370e71f4343:0
+[  133038ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/796fcbe5-19d4-475e-9a9e-7370e71f4343:0
+[  133039ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/796fcbe5-19d4-475e-9a9e-7370e71f4343:0
+[  133039ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/796fcbe5-19d4-475e-9a9e-7370e71f4343:0
+[  134967ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  134967ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  134983ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  134983ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  135000ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  135303ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/796fcbe5-19d4-475e-9a9e-7370e71f4343:0
+[  135503ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/796fcbe5-19d4-475e-9a9e-7370e71f4343:0
+[  135651ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  135651ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  135652ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  135652ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  157900ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  157900ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  157962ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  157966ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  157966ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  165135ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/2e6119c6-6a4f-4d0b-82b7-552f15a3dbc5:0
+[  165136ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/2e6119c6-6a4f-4d0b-82b7-552f15a3dbc5:0
+[  165136ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/2e6119c6-6a4f-4d0b-82b7-552f15a3dbc5:0
+[  167838ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/2e6119c6-6a4f-4d0b-82b7-552f15a3dbc5:0
+[  167838ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/2e6119c6-6a4f-4d0b-82b7-552f15a3dbc5:0
+[  167838ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/2e6119c6-6a4f-4d0b-82b7-552f15a3dbc5:0
+[  169782ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  169782ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  169798ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  169798ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  169814ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  170117ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/2e6119c6-6a4f-4d0b-82b7-552f15a3dbc5:0
+[  170314ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://127.0.0.1:8797/2e6119c6-6a4f-4d0b-82b7-552f15a3dbc5:0
+[  170466ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  170466ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  170467ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[  170467ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41

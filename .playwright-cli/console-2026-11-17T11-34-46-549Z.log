@@ -1,0 +1,9 @@
+[     360ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://localhost:8791/favicon.ico:0
+[     560ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[     562ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[     562ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[     562ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[     562ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[     646ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[     646ms] [ERROR] Error @ https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js:41
+[     843ms] [WARNING] Expected value to be of type number, but found null instead. @ blob:http://localhost:8791/ff17a98c-7c69-4c3c-bd76-ba3d7261dddd:0
