@@ -1053,3 +1053,29 @@ button.gp-profile-stat:focus-visible { outline: 2px solid var(--action); outline
 /* the plan footer is absolute; with the tray it stacks under it instead */
 .side-panel:has(> .gp-activity) > .itinerary-footer { position: static; flex: none; }
 .side-panel:has(> .gp-activity) > .panel-scroll.with-footer { padding-bottom: var(--space-4); }
+
+/* v1.31.3 · Sticky footers on every screen size.
+   The bottom action bar was absolutely positioned over the scroll area and the app
+   was sized to 100% height, so on short or mobile viewports (browser toolbars, notches)
+   the button could be pushed out of view. Size the app to the dynamic viewport and make
+   every panel footer a fixed-height flex item pinned to the panel bottom. */
+html, body, #root { height: 100vh; height: 100dvh; }
+.side-panel { max-height: 100dvh; }
+.side-panel > .panel-scroll { min-height: 0; flex: 1 1 auto; }
+.side-panel > .panel-scroll.with-footer { padding-bottom: var(--space-5); }
+.side-panel > .panel-footer {
+  position: sticky; bottom: 0; flex: none; z-index: 3;
+  padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+}
+.side-panel > .itinerary-footer { flex-wrap: wrap; row-gap: var(--space-2); }
+.side-panel > .itinerary-footer > :last-child { margin-left: auto; }
+@media (max-width: 560px) {
+  .map-rail { height: calc(64px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .side-panel, .side-panel.wide { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .side-panel > .panel-footer { padding-bottom: var(--space-3); }
+}
+/* dialogs: fit the visible viewport, not the one behind the browser toolbars */
+.gp-summary, .gp-recap { max-height: calc(100dvh - 32px); }
+.gp-share { max-height: calc(100dvh - 32px); }
+.gp-lightbox figure { max-height: 100dvh; }
+.gp-lightbox img { max-height: calc(100dvh - 190px); }
