@@ -1969,7 +1969,7 @@ function PlansHome({ plans, saved, onNew, onView, onClose, onUse }) {
   return h(Panel, null,
     h(ShareHost), h(UpdateHost), h(CoachTour, { key: tab, id: tab === 'List' ? 'list' : tab === 'Explore' ? 'explore' : 'published' }),
     publishing && h(PublishDialog, { ...publishing, onClose: () => setPublishing(null), onDone: confirmPublish }),
-    h(Header, { title: h('span', { className: 'gp-brand' }, h('img', { src: 'assets/plan-logo.svg', alt: '', width: 28, height: 28 }), 'Google Plan'), onClose, hideBrand: true }),
+    h(Header, { title: h('span', { className: 'gp-brand' }, h('img', { src: 'assets/plan-logo-77.png', alt: '', width: 28, height: 28 }), 'Google Plan'), onClose, hideBrand: true }),
     h('div', { className: 'location-tabs gp-home-tabs', role: 'tablist', 'aria-label': 'Your plans' }, ['List', 'Explore', 'My Published'].map((x) =>
       h('button', { type: 'button', key: x, role: 'tab', 'aria-selected': tab === x, className: tab === x ? 'active' : '', onClick: () => setTab(x) }, x))),
     h('div', { className: 'panel-scroll gp-home' },
