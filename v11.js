@@ -1927,6 +1927,7 @@ function PlanRow({ plan, pub, onView, onOpenPub, onPublish, onUnpublish, onBanne
 }
 function PlansHome({ plans, saved, onNew, onView, onClose, onUse }) {
   seedShares();
+  React.useEffect(() => { openShared(onUse); }, []);
   const { k: Panel, b: Header } = FX();
   const [tab, setTabState] = React.useState(homeTab);
   const [, bump] = React.useState(0);
@@ -2836,9 +2837,28 @@ function chips(g, x, y, list) {
    The link opens the live prototype on GitHub Pages with the plan and day in the query string
    (the prototype has no plan server, so a viewer lands in Google Plan, not in this exact plan). */
 const PUBLIC_URL = 'https://feryferyanto1995.github.io/google-plan-prototype/';
+// v1.33: the link carries the plan itself (name, mood, the places of each day) so a scan opens it on any phone.
+// Place ids are short slugs, so a 5-day plan stays a few hundred characters and the QR stays scannable.
 const recapLink = (dayIndex) => { const d = live.draft; const q = new URLSearchParams();
-  if (d && d.id) q.set('plan', d.id); if (dayIndex != null) q.set('day', String(dayIndex + 1));
-  const s = q.toString(); return PUBLIC_URL + (s ? '?' + s : ''); };
+  if (d) { q.set('n', d.name || 'Shared plan'); if (d.mood) q.set('m', d.mood);
+    q.set('d', d.days.map((dy) => dy.stops.map((st) => st.placeId).join(',')).join('~')); }
+  if (dayIndex != null) q.set('day', String(dayIndex + 1));
+  return PUBLIC_URL + '?' + q.toString(); };
+// read a shared plan from the page URL once; the app opens the Plan panel on it at start
+let SHARED_IN = (() => { try { const q = new URLSearchParams(location.search), d = q.get('d'); if (!d) return null;
+  const days = d.split('~').map((x) => x.split(',').filter(Boolean)).filter((x) => x.length).slice(0, 14);
+  return days.length ? { name: q.get('n') || 'Shared plan', mood: q.get('m') || 'Balanced', days, day: Math.max(1, +q.get('day') || 1) } : null; } catch (e) { return null; } })();
+const bootScreen = () => (SHARED_IN ? 'plans' : 'map');
+function openShared(onUse) {
+  const sh = SHARED_IN; if (!sh) return; SHARED_IN = null;
+  try { history.replaceState(null, '', location.pathname); } catch (e) { /* file:// */ }
+  const { p } = FX(); const days = sh.days.map((x) => x.filter((id) => p.has(id))).filter((x) => x.length);   // drop places this build doesn't know
+  if (!days.length) { toast('This shared plan uses places that aren’t in this prototype'); return; }
+  const d = generate({ name: sh.name, mood: sh.mood, days: days.length }, [], `plan-shared-${Date.now()}`, { fixedDays: days, source: 'shared' });
+  onUse(d);
+  toast(`Opened "${sh.name}", shared from a recap. Save it to keep your own copy`);
+  if (sh.day > 1) setTimeout(() => { const b = [...document.querySelectorAll('.jump-bar button, .day-tabs button, button')].find((x) => x.textContent.trim() === `Day ${sh.day}`); b && b.click(); }, 900);
+}
 // draws a QR (with its white quiet zone) at x, y, size px; returns false when the library is missing
 function drawQR(g, text, x, y, size) {
   if (typeof window.qrcode !== 'function') return false;
@@ -3225,7 +3245,7 @@ function planCover(plan) {
     return id ? { src: photoSrc(id), alt: `${regions.join(' and ')} trip cover` } : japan;
   } catch (e) { return japan; }
 }
-window.__V11 = { keepOnBack, planCover, ReadyBanner: safe(ReadyBanner, 'plan summary', 'quiet'), Checklist: safe(Checklist, 'checklist', 'quiet'), isUndated, dayHead, EditMark: safe(EditMark, 'edit mark', 'quiet'), StopActions: safe(StopActions, 'stop actions', 'quiet'), extendData, TransferCard: safe(TransferCard, 'travel day', 'quiet'), ListThumb: safe(ListThumb, 'list photo', 'quiet'), DirIcon, Thumb: safe(Thumb, 'photo', 'quiet'), DirWrap: SafeDirWrap, PlansHome: safe(PlansHome, 'Plans home', 'panel'), MealTips: safe(MealTips, 'meal suggestions', 'quiet'), UnusedSuggest: safe(UnusedSuggest, 'unused pin', 'quiet'), ActivityTray: safe(ActivityTray, 'activity', 'quiet'), SuggestTag: safe(SuggestTag, 'best day', 'quiet'), pickUnused,
+window.__V11 = { bootScreen, keepOnBack, planCover, ReadyBanner: safe(ReadyBanner, 'plan summary', 'quiet'), Checklist: safe(Checklist, 'checklist', 'quiet'), isUndated, dayHead, EditMark: safe(EditMark, 'edit mark', 'quiet'), StopActions: safe(StopActions, 'stop actions', 'quiet'), extendData, TransferCard: safe(TransferCard, 'travel day', 'quiet'), ListThumb: safe(ListThumb, 'list photo', 'quiet'), DirIcon, Thumb: safe(Thumb, 'photo', 'quiet'), DirWrap: SafeDirWrap, PlansHome: safe(PlansHome, 'Plans home', 'panel'), MealTips: safe(MealTips, 'meal suggestions', 'quiet'), UnusedSuggest: safe(UnusedSuggest, 'unused pin', 'quiet'), ActivityTray: safe(ActivityTray, 'activity', 'quiet'), SuggestTag: safe(SuggestTag, 'best day', 'quiet'), pickUnused,
   generate, Start: safe(Start, 'New plan', 'panel'), Published: safe(Published, 'Published plans', 'panel'), Details: safe(Details, 'Trip details', 'panel'),
   TripDates: safe(TripDates, 'trip dates'), openPinPopup, photoPinHTML, DayInsights: safe(DayInsights, 'day insights'), StartRow: safe(StartRow, 'start row'),
   LockBar: safe(LockBar, 'lock and share'), AppBoundary, app: null, PUBLISHED };
