@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="maplibre-gl.css">
 <link rel="stylesheet" href="site.css?v=1.28">
 <link rel="stylesheet" href="extras.css?v=1.31.3">
+<script src="assets/qrcode.js?v=1.4.4"></script>
 </head>
 <body>
 <!-- v1.11: shown until the app renders, so the page is never blank while libraries and data load -->
@@ -25,7 +26,7 @@
     { ok: function () { return window.L; }, urls: ['https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js', 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'] },
     { ok: function () { return window.maplibregl; }, urls: ['https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js', 'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js', 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'] },
     { ok: function () { return window.L && L.maplibreGL; }, urls: ['https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.3/leaflet-maplibre-gl.js', 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.3/leaflet-maplibre-gl.js'] },
-    { ok: function () { return window.__V11; }, urls: ['v11.js?v=1.31.2'] },
+    { ok: function () { return window.__V11; }, urls: ['v11.js?v=1.32'] },
     { ok: function () { return window.__runApp; }, urls: ['app.js?v=1.31'] }
   ];
   window.__bootFail = function (why) {

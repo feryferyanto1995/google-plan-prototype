@@ -2832,11 +2832,34 @@ function chips(g, x, y, list) {
     g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(text, x + 70, y + 37); x += w + 16; });
   g.textBaseline = 'alphabetic'; return x;
 }
-function signOff(g, y, right) {
-  return loadImg('assets/plan-logo.png').then((logo) => logo, () => null).then((logo) => {
+/* v1.32 · Scan to open the plan: a mini QR in the recap's sign-off row.
+   The link opens the live prototype on GitHub Pages with the plan and day in the query string
+   (the prototype has no plan server, so a viewer lands in Google Plan, not in this exact plan). */
+const PUBLIC_URL = 'https://feryferyanto1995.github.io/google-plan-prototype/';
+const recapLink = (dayIndex) => { const d = live.draft; const q = new URLSearchParams();
+  if (d && d.id) q.set('plan', d.id); if (dayIndex != null) q.set('day', String(dayIndex + 1));
+  const s = q.toString(); return PUBLIC_URL + (s ? '?' + s : ''); };
+// draws a QR (with its white quiet zone) at x, y, size px; returns false when the library is missing
+function drawQR(g, text, x, y, size) {
+  if (typeof window.qrcode !== 'function') return false;
+  const qr = window.qrcode(0, 'M'); qr.addData(text); qr.make();
+  const n = qr.getModuleCount(), quiet = 2, cell = Math.floor(size / (n + quiet * 2)), w = cell * (n + quiet * 2), ox = x + Math.round((size - w) / 2), oy = y + Math.round((size - w) / 2);
+  rrect(g, ox, oy, w, w, 12); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#E3E3E3'; g.stroke();
+  g.fillStyle = INK;
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) g.fillRect(ox + (c + quiet) * cell, oy + (r + quiet) * cell, cell, cell);
+  return true;
+}
+// sign-off row: logo + name on the left, "Scan to open the plan" and the QR on the right; `note` sits under the name
+function signOff(g, y, note, link) {
+  return loadImg('assets/plan-logo-77.png').then((logo) => logo, () => null).then((logo) => {
+    const W = 1080, Q = 132, qx = W - 64 - Q, qy = y - Q / 2 - 8;
     if (logo) g.drawImage(logo, 64, y - 36, 48, 48);
     g.fillStyle = INK; g.font = `500 36px ${RF}`; g.textAlign = 'left'; g.fillText('Google Plan', logo ? 126 : 64, y);
-    if (right) { g.fillStyle = INK2; g.font = `400 26px ${RF}`; g.textAlign = 'right'; g.fillText(fit(g, right, 520), 1016, y - 2); }
+    if (note) { g.fillStyle = INK2; g.font = `400 20px ${RF}`; g.fillText(fit(g, note, 480), 64, y + 38); }
+    if (link && drawQR(g, link, qx, qy, Q)) {
+      g.textAlign = 'right'; g.fillStyle = INK; g.font = `500 28px ${RF}`; g.fillText('Scan to open', qx - 24, y - 12);
+      g.fillStyle = INK2; g.font = `400 24px ${RF}`; g.fillText('the full plan', qx - 24, y + 22);
+    }
   });
 }
 const photoCredit = (id) => { const c = id && INFO[id] && INFO[id].photo; return c ? `Photo: ${c.artist || 'Wikimedia Commons'}${c.license ? ', ' + c.license : ''}` : ''; };
@@ -2853,7 +2876,7 @@ const dayRecap = (day, dayIndex, stats) => {
   return { name: `day-${dayIndex + 1}`, title: 'Day recap', color, head: [`Day ${dayIndex + 1}${date ? ' · ' + date : ''}`, day.title],
     rows: [['Distance', kmText(km)], ['Places', String(r.stops.length)], ['Time', durOf(stats.end - start)]],
     chips: [['route', kmText(km)], ['schedule', durOf(stats.end - start)], ['place', `${r.stops.length} places`]],
-    nodes, traces: [{ ...r, color }], photos: day.stops.map((s) => s.placeId), footer: '',
+    nodes, traces: [{ ...r, color }], photos: day.stops.map((s) => s.placeId), footer: '', link: recapLink(dayIndex),
     map: { hotelName: hotel, names: r.stops.map((s) => (p.get(s.placeId) || {}).name || 'Stop') } };
 };
 const tripRecap = (draft) => {
@@ -2868,14 +2891,14 @@ const tripRecap = (draft) => {
   return { name: 'trip', title: 'Trip recap', head: [`${days.length} days · ${cities.join(' · ')}`, draft.name],
     rows: [['Distance', kmText(km)], ['Places', String(places)], ['Days', String(days.length)]],
     chips: [['route', kmText(km)], ['calendar', `${days.length} days`], ['place', `${places} places`]],
-    nodes, traces, photos: days.flatMap((d) => d.stops.map((s) => s.placeId)), footer: '' };
+    nodes, traces, photos: days.flatMap((d) => d.stops.map((s) => s.placeId)), footer: '', link: recapLink(null) };
 };
 
 // Photo style: full-bleed photo with the title, then a white Maps sheet with chips and the day drawn as a transit line
 async function drawRecap(rc) {
   const { head, chips: cl, nodes, photoId, color } = rc;
   const W = 1080, H = 1920, c = document.createElement('canvas');
-  const row = nodes.some((nd) => nd.leg && nd.leg.min) ? 190 : nodes.some((nd) => nd.leg && nd.leg.text) ? 150 : 124, PH = Math.max(560, Math.min(900, H - 420 - (nodes.length - 1) * row));   // the photo gives way to longer days
+  const row = nodes.some((nd) => nd.leg && nd.leg.min) ? 190 : nodes.some((nd) => nd.leg && nd.leg.text) ? 150 : 124, PH = Math.max(560, Math.min(900, H - 480 - (nodes.length - 1) * row));   // the photo gives way to longer days
   c.width = W; c.height = H; const g = c.getContext('2d');
   await recapFonts();
   g.fillStyle = '#E8EAED'; g.fillRect(0, 0, W, PH + 60);
@@ -2897,7 +2920,7 @@ async function drawRecap(rc) {
   g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
   chips(g, 64, PH + 56, cl);
   // the line
-  const X = 118, Y0 = PH + 230, Y1 = H - 190, n = nodes.length;
+  const X = 118, Y0 = PH + 230, Y1 = H - 250, n = nodes.length;
   const pitch = n > 1 ? Math.min(210, (Y1 - Y0) / (n - 1)) : 0, yOf = (i) => Y0 + i * pitch + (n > 1 ? ((Y1 - Y0) - pitch * (n - 1)) / 2 : (Y1 - Y0) / 2);
   const big = pitch >= 140, nameF = big ? 40 : 36, subF = big ? 30 : 27, thumb = Math.max(84, Math.min(136, pitch - 18));
   g.lineCap = 'round';
@@ -2923,8 +2946,8 @@ async function drawRecap(rc) {
       g.font = `500 26px ${RF}`; const w = g.measureText(t).width + 66; rrect(g, X + 46, my - 24, w, 44, 22); g.fillStyle = SURF; g.fill();
       drawIcon(g, modeIcon(lg.mode), X + 58, my - 14, 26, INK2); g.fillStyle = INK2; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, X + 92, my - 1); g.textBaseline = 'alphabetic'; }
   });
-  g.fillStyle = '#E3E3E3'; g.fillRect(64, H - 128, W - 128, 2);
-  await signOff(g, H - 60, rc.footer);
+  g.fillStyle = '#E3E3E3'; g.fillRect(64, H - 186, W - 128, 2);
+  await signOff(g, H - 84, rc.footer, rc.link);
   return c;
 }
 
@@ -2987,8 +3010,8 @@ async function drawMapRecap(rc) {
   g.textAlign = 'left'; g.fillStyle = INK; g.font = `500 56px ${RF}`; g.fillText(fit(g, head[1] || head[0], W - 128), 64, SHEET + 110);
   g.fillStyle = INK2; g.font = `400 32px ${RF}`; g.fillText(head[1] ? head[0] : '', 64, SHEET + 160);
   chips(g, 64, SHEET + 200, cl);
-  g.fillStyle = '#E3E3E3'; g.fillRect(64, H - 128, W - 128, 2);
-  await signOff(g, H - 60, 'Map data © OpenStreetMap contributors');
+  g.fillStyle = '#E3E3E3'; g.fillRect(64, H - 186, W - 128, 2);
+  await signOff(g, H - 84, 'Map data © OpenStreetMap contributors', rc.link);
   return c;
 }
 function Recap({ recap, onClose }) {
