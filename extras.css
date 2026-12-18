@@ -1079,3 +1079,7 @@ html, body, #root { height: 100vh; height: 100dvh; }
 .gp-share { max-height: calc(100dvh - 32px); }
 .gp-lightbox figure { max-height: 100dvh; }
 .gp-lightbox img { max-height: calc(100dvh - 190px); }
+
+/* v1.33.1 · Day cards never grow past the panel on narrow phones (the grid's auto column sized to its widest child) */
+.overview-days, .overview-stops { grid-template-columns: minmax(0, 1fr); }
+.overview-days > .overview-day-card, .overview-stops > * { min-width: 0; }
